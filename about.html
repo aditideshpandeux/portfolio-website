@@ -4,89 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Aditi Deshpande</title>
+<meta name="description" content="Aditi Deshpande is a senior product designer in Pune, India. 10 years in enterprise UX. M.Des, IISc Bengaluru.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/logo-cube-transparent.png">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-  .placeholder-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .bio p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 0 0 18px;
   }
-  .placeholder-word {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(14px, 2.5vw, 28px);
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-  .placeholder-dots span {
+  .resume-link {
     display: inline-block;
-    animation: blink 1.4s infinite;
-    opacity: 0;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 17px;
   }
-  .placeholder-dots span:nth-child(2) { animation-delay: 0.2s; }
-  .placeholder-dots span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes blink {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 1; }
-  }
+  .resume-link:hover { background: #A32F17; }
 </style>
-<!-- Google Analytics GA4 — replace YOUR_GA4_ID with your Measurement ID (format: G-XXXXXXXXXX) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "YOUR_GA4_ID");
-</script>
 </head>
 <body>
 
 <header class="site-header">
   <a href="index.html" class="mark">
-    <img src="assets/logo-cube.png" alt="Aditi Deshpande">
+    <img src="assets/logo-cube.png" alt="">
     <span>Aditi Deshpande</span>
   </a>
   <nav>
     <a href="work.html">Work</a>
     <a href="about.html" aria-current="page">About</a>
-    <a href="writing.html">Writing</a>
   </nav>
 </header>
 
-<main>
-  <div class="placeholder-screen">
-    <p class="placeholder-word">
-      <span id="cycling-word">marinating</span><span class="placeholder-dots"><span>.</span><span>.</span><span>.</span></span>
-    </p>
+<main class="page">
+
+  <h1 class="page-title">About</h1>
+
+  <div class="bio">
+    <p>I'm a senior product designer in Pune, India. I've spent 10 years on enterprise software: authorization, compliance, process mining, and platforms built for government scale.</p>
+    <p>My logo is a Rubik's cube. One face is the screen. The others are the backend, the business requirements, and the implementation. The screen only makes sense when the rest lines up behind it, so I work on all the faces, not just the one people see.</p>
+    <p>I've moved past designing screens in Figma or similar tools. I now vibe code UI, which leaves more time for my primary job: understanding the users and use cases, and thinking through solutions with devs, PMs, testers, and designers.</p>
+    <p>I studied architecture before design.</p>
+    <a class="resume-link" href="assets/resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
   </div>
+
+  <section class="page-section" aria-labelledby="experience">
+    <h2 class="page-heading" id="experience">Experience</h2>
+    <ul class="rows">
+      <li><span class="row-side">2022–present</span><div><h3>Pegasystems</h3><p>Product Designer, UX</p></div></li>
+      <li><span class="row-side">2021–2022</span><div><h3>Illumine Foundation</h3><p>UX Designer</p></div></li>
+      <li><span class="row-side">2020–2021</span><div><h3>Cerebrum LLP</h3><p>Founder &amp; UX Lead</p></div></li>
+      <li><span class="row-side">2016–2020</span><div><h3>Expert Global Solutions</h3><p>UX Specialist</p></div></li>
+      <li><span class="row-side">2014–2016</span><div><h3>Exalt Design</h3><p>Proprietor</p></div></li>
+    </ul>
+  </section>
+
+  <section class="page-section" aria-labelledby="recognition">
+    <h2 class="page-heading" id="recognition">Recognition at Pega</h2>
+    <ul class="rows">
+      <li><span class="row-side">Spot Award</span><div><p>Fingerprinting, the workflow detection feature</p></div></li>
+      <li><span class="row-side">Spot Award</span><div><p>AI-augmented design workflows, published as the team's AI onboarding resource</p></div></li>
+      <li><span class="row-side">Team Splash Award</span><div><p>Launchpad Boosters</p></div></li>
+      <li><span class="row-side">Hackathon finalist</span><div><p>Pega-wide GenAI Hackathon</p></div></li>
+    </ul>
+  </section>
+
+  <section class="page-section" aria-labelledby="education">
+    <h2 class="page-heading" id="education">Education</h2>
+    <ul class="rows">
+      <li><span class="row-side">2012–2014</span><div><h3>Master of Design</h3><p>IISc Bengaluru</p></div></li>
+      <li><span class="row-side">2005–2012</span><div><h3>Bachelor of Architecture</h3><p>MIT Aurangabad</p></div></li>
+    </ul>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <a href="mailto:divine.sukh@gmail.com">Email</a>
+  <a href="mailto:aditideshpandeux@gmail.com">Email</a>
   <a href="https://www.linkedin.com/in/deshpandeaditi/">LinkedIn</a>
   <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
   <span class="site-footer-credit">Hand-rolled with VSCode, Claude Code, GitHub &amp; Netlify — 2026</span>
 </footer>
-
-<script>
-  const words = ['marinating', 'fermenting', 'simmering', 'brewing', 'percolating'];
-  let i = 0;
-  const el = document.getElementById('cycling-word');
-  setInterval(() => {
-    i = (i + 1) % words.length;
-    el.style.opacity = '0';
-    el.style.transition = 'opacity 0.3s ease';
-    setTimeout(() => {
-      el.textContent = words[i];
-      el.style.opacity = '1';
-    }, 300);
-  }, 2200);
-</script>
 
 </body>
 </html>

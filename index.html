@@ -222,6 +222,9 @@
   }
   .card:hover .card-open { opacity: 1; transform: translateX(0); }
 
+  .card:focus-visible .card-open { opacity: 1; transform: none; }
+  @media (hover: none) { .card-open { opacity: 1; transform: none; } }
+
   /* hide default header — homepage uses hook-header inside the vermillion section */
   body > header.site-header { display: none; }
 
@@ -235,14 +238,6 @@
     .proof-strip-logo { width: 40px; height: 40px; }
   }
 </style>
-<!-- Google Analytics GA4 — replace YOUR_GA4_ID with your Measurement ID (format: G-XXXXXXXXXX) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "YOUR_GA4_ID");
-</script>
 </head>
 <body>
 
@@ -254,7 +249,6 @@
   <nav>
     <a href="work.html">Work</a>
     <a href="about.html">About</a>
-    <a href="writing.html">Writing</a>
   </nav>
 </header>
 
@@ -269,7 +263,6 @@
       <nav>
         <a href="work.html">Work</a>
         <a href="about.html">About</a>
-        <a href="writing.html">Writing</a>
       </nav>
     </div>
     <div class="hero-inner">

@@ -4,89 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Work — Aditi Deshpande</title>
+<meta name="description" content="Selected work by Aditi Deshpande, senior product designer: enterprise process mining, authorization, compliance, and government-scale platforms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/logo-cube-transparent.png">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-  .placeholder-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
-  .placeholder-word {
+  .card {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    padding: 24px 22px 26px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(28,28,26,0.06);
+  }
+  .card-meta {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+  .card h3 {
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(14px, 2.5vw, 28px);
-    color: var(--ink);
-    letter-spacing: -0.01em;
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 8px;
   }
-  .placeholder-dots span {
-    display: inline-block;
-    animation: blink 1.4s infinite;
-    opacity: 0;
+  .card p.card-outcome {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
   }
-  .placeholder-dots span:nth-child(2) { animation-delay: 0.2s; }
-  .placeholder-dots span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes blink {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 1; }
+  .card-open { font-size: 16px; color: var(--accent); }
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
   }
 </style>
-<!-- Google Analytics GA4 — replace YOUR_GA4_ID with your Measurement ID (format: G-XXXXXXXXXX) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "YOUR_GA4_ID");
-</script>
 </head>
 <body>
 
 <header class="site-header">
   <a href="index.html" class="mark">
-    <img src="assets/logo-cube.png" alt="Aditi Deshpande">
+    <img src="assets/logo-cube.png" alt="">
     <span>Aditi Deshpande</span>
   </a>
   <nav>
     <a href="work.html" aria-current="page">Work</a>
     <a href="about.html">About</a>
-    <a href="writing.html">Writing</a>
   </nav>
 </header>
 
-<main>
-  <div class="placeholder-screen">
-    <p class="placeholder-word">
-      <span id="cycling-word">percolating</span><span class="placeholder-dots"><span>.</span><span>.</span><span>.</span></span>
-    </p>
-  </div>
+<main class="page">
+
+  <h1 class="page-title">Work</h1>
+  <p class="page-intro">Mostly enterprise software, where the complexity is real and someone has to deal with it. My Pega work is under NDA, so you'll see diagrams of the thinking instead of screens.</p>
+
+  <section class="page-section" aria-labelledby="case-studies">
+    <h2 class="page-heading" id="case-studies">Case studies</h2>
+    <div class="card-grid">
+      <a class="card" href="case-studies/fingerprinting.html">
+        <p class="card-meta">Pegasystems</p>
+        <h3>Fingerprinting</h3>
+        <p class="card-outcome">Manual discovery &rarr; instant suggestions</p>
+        <span class="card-open">Open case study &rarr;</span>
+      </a>
+      <a class="card" href="case-studies/unified-authorization.html">
+        <p class="card-meta">Pegasystems</p>
+        <h3>Unified authorization</h3>
+        <p class="card-outcome">Two access models, combined into one</p>
+        <span class="card-open">Open case study &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="also">
+    <h2 class="page-heading" id="also">Other projects, in short</h2>
+    <ul class="rows">
+      <li>
+        <span class="row-side">Pegasystems</span>
+        <div>
+          <h3>Cloud secret sync</h3>
+          <p>Took setup from 15 minutes to 10 seconds per item.</p>
+        </div>
+      </li>
+      <li>
+        <span class="row-side">Pegasystems</span>
+        <div>
+          <h3>Client screening for KYC</h3>
+          <p>Reworked a fragmented flow to match how analysts actually screen a client, from identification to approve or reject. Designed once, reusable across similar screening.</p>
+        </div>
+      </li>
+      <li>
+        <span class="row-side">Pegasystems</span>
+        <div>
+          <h3>Object-centric process mining</h3>
+          <p>A concept that brought cross-departmental analysis into the product without disrupting its existing structure. Shared in Pega's Gartner review.</p>
+        </div>
+      </li>
+      <li>
+        <span class="row-side">Illumine Foundation</span>
+        <div>
+          <h3>Karmayogi</h3>
+          <p>Led UX for a national skilling platform, web and mobile, reaching 100,000+ public sector employees. Did the field research on site with station masters and frontline staff.</p>
+        </div>
+      </li>
+      <li>
+        <span class="row-side">Expert Global Solutions</span>
+        <div>
+          <h3>IoT monitoring platforms</h3>
+          <p>Owned UX for enterprise monitoring tools for Coca-Cola and Alliance Laundry Systems.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="page-note">Happy to talk through any of these. <a href="mailto:aditideshpandeux@gmail.com">Email me</a>.</p>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <a href="mailto:divine.sukh@gmail.com">Email</a>
+  <a href="mailto:aditideshpandeux@gmail.com">Email</a>
   <a href="https://www.linkedin.com/in/deshpandeaditi/">LinkedIn</a>
   <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
   <span class="site-footer-credit">Hand-rolled with VSCode, Claude Code, GitHub &amp; Netlify — 2026</span>
 </footer>
-
-<script>
-  const words = ['percolating', 'marinating', 'fermenting', 'simmering', 'brewing'];
-  let i = 0;
-  const el = document.getElementById('cycling-word');
-  setInterval(() => {
-    i = (i + 1) % words.length;
-    el.style.opacity = '0';
-    el.style.transition = 'opacity 0.3s ease';
-    setTimeout(() => {
-      el.textContent = words[i];
-      el.style.opacity = '1';
-    }, 300);
-  }, 2200);
-</script>
 
 </body>
 </html>
