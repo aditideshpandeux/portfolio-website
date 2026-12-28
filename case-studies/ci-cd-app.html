@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redesigning a CI/CD app — Aditi Deshpande</title>
+<meta name="description" content="A redesign concept where release managers see their applications, an AI agent prepares the work, and people make the decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/logo-cube-transparent.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .cs-hero { background: var(--paper-warm); padding: 64px 32px 56px; }
+  .cs-hero-inner, .cs-body { max-width: 720px; margin: 0 auto; }
+  .cs-body { padding: 0 32px 96px; }
+  .cs-back { display: inline-block; font-family: var(--mono); font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; }
+  .cs-back:hover { color: var(--accent); }
+  .cs-eyebrow { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); margin: 0 0 20px; }
+  .cs-title { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 52px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -0.01em; }
+  .cs-lead { font-size: 21px; line-height: 1.55; margin: 0; }
+  .cs-disclaimer { font-size: 16px; line-height: 1.6; color: var(--ink-soft); margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line-soft); }
+  .cs-section { margin-top: 56px; }
+  .cs-section h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.2; margin: 0 0 16px; }
+  .cs-section p { font-size: 19px; line-height: 1.7; margin: 0 0 16px; }
+
+  /* demo band: deliberately unlike the rest of the site */
+  .demo { background: #131b45; color: #fff; padding: 64px 32px 72px; }
+  .demo-inner { max-width: 1120px; margin: 0 auto; }
+  .demo h2 { font-family: var(--body); font-weight: 500; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; letter-spacing: -0.02em; text-align: center; margin: 0; }
+  .switch { display: flex; width: max-content; margin: 28px auto 32px; padding: 5px; background: #2a3570; border-radius: 12px; }
+  .switch button { min-height: 48px; padding: 0 32px; border: 0; border-radius: 8px; background: none; color: #fff; font: 500 18px var(--body); cursor: pointer; }
+  .switch button[aria-pressed=true] { background: #fff; color: #131b45; }
+  .demo :focus-visible { outline: 3px solid #8ea2ff; outline-offset: 3px; }
+  .panel[hidden] { display: none; }
+  .panel > p { font-size: 19px; line-height: 1.5; text-align: center; margin: 0 0 28px; }
+  .frames { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 28px; }
+  .frames.wide { grid-template-columns: 1fr; gap: 56px; }
+  .frames figure { margin: 0; }
+  .frames figure:first-child { grid-column: 1 / -1; }
+  .window { display: block; border-radius: 12px; overflow: hidden; background: #dfe3f1; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+  .window::before { content: ""; display: block; height: 30px; background: radial-gradient(circle at 20px 50%, #8d95b3 5px, transparent 5.5px), radial-gradient(circle at 38px 50%, #8d95b3 5px, transparent 5.5px), radial-gradient(circle at 56px 50%, #8d95b3 5px, transparent 5.5px); }
+  .window img { display: block; width: 100%; height: auto; }
+  .frames figcaption { font-size: 17px; line-height: 1.5; margin-top: 14px; color: #dfe4ff; }
+  .frames figcaption b { color: #fff; font-weight: 500; }
+  .demo-note { max-width: 62ch; margin: 36px auto 0; font-size: 15px; line-height: 1.55; text-align: center; color: #b9c2ec; }
+
+  .cs-next { margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line-soft); align-items: baseline; justify-content: space-between; }
+  .cs-next a { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--ink); }
+  .cs-next a:hover { color: var(--accent); }
+  @media (max-width: 600px) {
+    .cs-hero { padding: 48px 24px 40px; }
+    .cs-body { padding: 0 24px 64px; }
+    .demo { padding: 48px 16px 56px; }
+    .frames { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="mark">
+    <img src="../assets/logo-cube.png" alt="">
+    <span>Aditi Deshpande</span>
+  </a>
+  <nav>
+    <a href="../work.html">Work</a>
+    <a href="../about.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="cs-hero">
+    <div class="cs-hero-inner">
+      <a class="cs-back" href="../work.html">&larr; Work</a>
+      <p class="cs-eyebrow">Enterprise software, 2026. Now in proof of concept</p>
+      <h1 class="cs-title">Redesigning a CI/CD app</h1>
+      <p class="cs-lead">Release managers need to know what's stuck and what to do about it. In this redesign, an AI agent does the digging and people make the decisions.</p>
+      <p class="cs-disclaimer"><b>What you're seeing:</b> this isn't the actual product, and it doesn't show every part of the final solution. I've changed names, screens and details to protect company information. The thinking behind the experience is unchanged.</p>
+    </div>
+  </div>
+
+  <section class="demo" aria-labelledby="demo-heading">
+    <div class="demo-inner">
+      <h2 id="demo-heading">Demo: the same morning, before and after</h2>
+      <div class="switch" role="group" aria-label="Choose a version of the app">
+        <button type="button" data-view="before" aria-pressed="true">Before</button>
+        <button type="button" data-view="after" aria-pressed="false">After</button>
+      </div>
+
+      <div class="panel" id="before">
+        <p>Four things need attention. Try to work out why, and who should act.</p>
+        <div class="frames">
+        <figure><a class="window" href="../assets/ci-cd-app/before-home.png"><img src="../assets/ci-cd-app/before-home.png" width="1280" height="760" alt="Old home page. The task list shows four rows that all say Action required, with no reason, owner or due date."></a><figcaption><b>Home.</b> Every task says "Action required". None says why, how late it is, or who is waiting.</figcaption></figure>
+        <figure><a class="window" href="../assets/ci-cd-app/before-pipes.png"><img src="../assets/ci-cd-app/before-pipes.png" width="1280" height="760" loading="lazy" alt="Old pipelines list. Each row shows the same grey stage line, whatever is happening."></a><figcaption><b>Pipelines.</b> The stage line shows the route, but not where the release has reached.</figcaption></figure>
+        <figure><a class="window" href="../assets/ci-cd-app/before-pipeline.png"><img src="../assets/ci-cd-app/before-pipeline.png" width="1280" height="760" loading="lazy" alt="Old pipeline page. A red banner reports a failure without a next step, above a history with unclear reasons."></a><figcaption><b>One pipeline.</b> Something failed. The banner doesn't say what to do next, and the history gives reasons like "ok".</figcaption></figure>
+      </div>
+      </div>
+
+      <div class="panel" id="after" hidden>
+        <p>The app says what needs you first, and why.</p>
+        <div class="frames wide">
+          <figure><a class="window" href="../assets/ci-cd-app/after-home.png"><img src="../assets/ci-cd-app/after-home.png" width="1280" height="1140" alt="Redesigned home page. A morning briefing ranks four things that need a decision, above a board showing where each application has reached."></a><figcaption><b>Home.</b> The agent ranks what needs you and prepares the next step. The board shows how far each application has got.</figcaption></figure>
+          <figure><a class="window" href="../assets/ci-cd-app/after-app.png"><img src="../assets/ci-cd-app/after-app.png" loading="lazy" width="1280" height="880" alt="Redesigned application page. A plain summary explains that version 6.0 is stuck in QA and who can fix it."></a><figcaption><b>One application.</b> What failed, why, and who can fix it, in plain words.</figcaption></figure>
+          <figure><a class="window" href="../assets/ci-cd-app/after-queue.png"><img src="../assets/ci-cd-app/after-queue.png" loading="lazy" width="1280" height="1010" alt="Redesigned queue. A week view shows two releases clashing with maintenance, with suggested new times."></a><figcaption><b>The week ahead.</b> Two releases clash with maintenance. The agent suggests new times, and a person applies them.</figcaption></figure>
+        </div>
+      </div>
+      <p class="demo-note">The old screens are redrawn. Release Desk is a made-up name, and so are the people, applications and numbers.</p>
+    </div>
+  </section>
+
+  <div class="cs-body">
+    <section class="cs-section">
+      <h2>The tool thought in pipelines. People think in applications.</h2>
+      <p>A CI/CD app moves an application's changes from development to production. Each route is a pipeline, and one application can have several.</p>
+      <p>Release managers don't ask how a pipeline is doing. They ask if Payments is going out tonight. So I gave every application its own page, and put a board on the home page showing where each one has reached.</p>
+    </section>
+
+    <section class="cs-section">
+      <h2>The agent isn't a chat box</h2>
+      <p>You can ask it questions, but you shouldn't have to. It shows up where the work is: an explanation next to a failed test, a drafted reminder next to a late approval, a warning before two schedules clash.</p>
+      <p>It drafts and suggests. A person sends, approves or says no. The history shows which parts the agent did, so nobody has to guess later.</p>
+    </section>
+
+    <section class="cs-section">
+      <h2>Don't ask people what the system already knows</h2>
+      <p>An early version of the setup asked business users how many environments they needed. Most wouldn't know, and the system can work it out. So I took the question away. The route is detected, and the few people allowed to change it still can.</p>
+    </section>
+
+    <section class="cs-section">
+      <h2>One thing I got wrong</h2>
+      <p>I labelled each thing the agent did: Explain, Draft, Act with approval. But "Explain" looked like a button. I removed the labels and let the real buttons say it: "Draft reminder" tells you what will happen, and that nothing gets sent yet.</p>
+    </section>
+
+    <section class="cs-section">
+      <h2>New experience, same data model</h2>
+      <p>Teams already have their setup in the old app. So I designed the new one to fit the data model that was already there. The experience is entirely new, but what sits underneath doesn't have to be rebuilt.</p>
+    </section>
+
+    <section class="cs-section">
+      <h2>Where it is now</h2>
+      <p>It's in proof of concept. The team is checking whether older configurations cause any problems in the new app. I'm running usability tests at the same time, and I'll add what I learn here.</p>
+    </section>
+
+    <nav class="cs-next" aria-label="Next case study">
+      <span>Next</span>
+      <a href="unified-authorization.html">Unified authorization &rarr;</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a href="mailto:aditideshpandeux@gmail.com">Email</a>
+  <a href="https://www.linkedin.com/in/deshpandeaditi/">LinkedIn</a>
+  <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <span class="site-footer-credit">Hand-rolled with VSCode, Claude Code, GitHub &amp; Netlify — 2026</span>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.switch button');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => {
+      const on = x === b;
+      x.setAttribute('aria-pressed', on);
+      document.getElementById(x.dataset.view).hidden = !on;
+    });
+  }));
+</script>
+<script src="../assets/embed.js"></script>
+</body>
+</html>
